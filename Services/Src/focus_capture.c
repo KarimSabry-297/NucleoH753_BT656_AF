@@ -1,5 +1,6 @@
 /**
  * @file    focus_capture.c
+ * @ingroup focus_capture
  * @brief   Services: one-shot BT.656 field capture + luma extraction.
  *
  * The raw field is DMA'd into a 414,720-byte buffer placed in AXI SRAM

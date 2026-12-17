@@ -1,5 +1,6 @@
 /**
  * @file    focus_metric.c
+ * @ingroup focus_metric
  * @brief   Pure-C focus measures: Tenengrad/Sobel, Laplacian variance,
  *          luma mean/std, ROI handling, synthetic self-test.
  */
@@ -196,7 +197,9 @@ void focus_metric_compute(const uint8_t *luma, uint16_t width, uint16_t height,
 /* ------------------------------------------------------------------------- */
 /* Self-test                                                                  */
 /* ------------------------------------------------------------------------- */
+/** @brief Width in pixels of the synthetic self-test image. */
 #define ST_W 192
+/** @brief Height in lines of the synthetic self-test image. */
 #define ST_H 192
 
 static uint8_t s_st_img[ST_W * ST_H];

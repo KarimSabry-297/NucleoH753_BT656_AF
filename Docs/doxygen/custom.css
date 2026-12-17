@@ -1,0 +1,80 @@
+/* Custom styling for the NUCLEO-H753ZI Doxygen documentation.
+ * Layered on top of the stock Doxygen theme (light and dark modes). */
+
+:root {
+  --primary-color: #0b4f8a;
+  --primary-dark-color: #073763;
+  --primary-light-color: #2f7fc4;
+  --secondary-color: #0e8a7d;
+}
+
+html.dark-mode {
+  --primary-color: #5aa9e6;
+  --primary-dark-color: #8cc8f5;
+  --primary-light-color: #3d86c6;
+  --secondary-color: #3fc1b0;
+}
+
+#titlearea {
+  border-bottom: 3px solid var(--secondary-color);
+}
+
+#projectbrief {
+  font-style: normal;
+  opacity: 0.85;
+}
+
+div.contents h1,
+div.contents h2 {
+  letter-spacing: -0.01em;
+}
+
+div.contents h2 {
+  border-bottom: 1px solid var(--separator-color);
+  padding-bottom: 0.25em;
+}
+
+div.contents img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--separator-color);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+div.contents table.doxtable,
+div.contents table.markdownTable {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+div.contents table.doxtable th,
+div.contents table.markdownTable th {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  text-align: left;
+}
+
+html.dark-mode div.contents table.doxtable th,
+html.dark-mode div.contents table.markdownTable th {
+  color: #07141f;
+}
+
+div.contents table.doxtable tr:nth-child(even),
+div.contents table.markdownTable tr:nth-child(even) {
+  background-color: rgba(127, 127, 127, 0.06);
+}
+
+div.fragment,
+pre.fragment {
+  border-radius: 8px;
+  border-left: 3px solid var(--secondary-color);
+}
+
+blockquote {
+  border-left: 4px solid var(--secondary-color);
+  padding: 0.25em 0.9em;
+  margin-left: 0;
+  background-color: rgba(14, 138, 125, 0.08);
+  border-radius: 0 8px 8px 0;
+}

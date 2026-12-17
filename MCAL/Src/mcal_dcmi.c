@@ -1,5 +1,6 @@
 /**
  * @file    mcal_dcmi.c
+ * @ingroup mcal_dcmi
  * @brief   MCAL: DCMI + DMA2 Stream3 snapshot capture in embedded-sync BT.656.
  *
  * DCMI embedded-sync mode 1 (ITU-R BT.656 compatible), 8-bit data:
@@ -16,8 +17,10 @@
 #include "stm32h7xx_hal.h"
 #include <string.h>
 
+/** @brief NVIC priority of the DCMI interrupt. */
 #define DCMI_IRQ_PRIORITY   5u
-#define DCMI_DMA_IRQ_PRIO   5u   /* same as DCMI: avoids HAL lock preemption */
+/** @brief NVIC priority of DMA2 Stream3 IRQ; same as DCMI to avoid HAL lock preemption. */
+#define DCMI_DMA_IRQ_PRIO   5u
 
 static DCMI_HandleTypeDef s_hdcmi;
 static DMA_HandleTypeDef  s_hdma;
@@ -45,6 +48,10 @@ static void dcmi_gpio_init(void)
                       GPIO_AF13_DCMI, GPIO_PULLUP, GPIO_SPEED_FREQ_VERY_HIGH);
 }
 
+/**
+ * @brief HAL DCMI MSP init callback: clocks, DCMI GPIOs, DMA2 Stream3 and NVIC.
+ * @param hdcmi HAL DCMI handle being initialised.
+ */
 void HAL_DCMI_MspInit(DCMI_HandleTypeDef *hdcmi)
 {
   if (hdcmi->Instance == DCMI)
@@ -81,6 +88,10 @@ void HAL_DCMI_MspInit(DCMI_HandleTypeDef *hdcmi)
   }
 }
 
+/**
+ * @brief HAL DCMI MSP de-init callback: disables IRQs, DMA and the DCMI clock.
+ * @param hdcmi HAL DCMI handle being de-initialised.
+ */
 void HAL_DCMI_MspDeInit(DCMI_HandleTypeDef *hdcmi)
 {
   if (hdcmi->Instance == DCMI)
@@ -92,6 +103,10 @@ void HAL_DCMI_MspDeInit(DCMI_HandleTypeDef *hdcmi)
   }
 }
 
+/**
+ * @brief HAL DCMI frame callback: dispatch to the registered app callback.
+ * @param hdcmi HAL DCMI handle (unused).
+ */
 void HAL_DCMI_FrameEventCallback(DCMI_HandleTypeDef *hdcmi)
 {
   (void)hdcmi;
@@ -101,6 +116,10 @@ void HAL_DCMI_FrameEventCallback(DCMI_HandleTypeDef *hdcmi)
   }
 }
 
+/**
+ * @brief HAL DCMI error callback: forward the HAL error code to the app callback.
+ * @param hdcmi HAL DCMI handle carrying the error code.
+ */
 void HAL_DCMI_ErrorCallback(DCMI_HandleTypeDef *hdcmi)
 {
   uint32_t code = (hdcmi != NULL) ? hdcmi->ErrorCode : 0u;

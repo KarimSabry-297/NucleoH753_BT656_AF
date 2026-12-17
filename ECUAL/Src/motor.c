@@ -1,5 +1,6 @@
 /**
  * @file    motor.c
+ * @ingroup motor
  * @brief   ECUAL: generic focus motor abstraction + simulated backend.
  */
 #include "motor.h"

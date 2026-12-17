@@ -1,5 +1,6 @@
 /**
  * @file    app.c
+ * @ingroup app
  * @brief   APP: NUCLEO-H753ZI BT.656 focus/autofocus application.
  */
 #include "app_internal.h"

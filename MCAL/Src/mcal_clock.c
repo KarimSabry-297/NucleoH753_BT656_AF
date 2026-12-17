@@ -1,5 +1,6 @@
 /**
  * @file    mcal_clock.c
+ * @ingroup mcal_clock
  * @brief   MCAL: system clock tree configuration for NUCLEO-H753ZI.
  *
  * Nucleo-H753ZI (MB1137) does not populate an HSE crystal: PH0/OSC_IN is

@@ -1,0 +1,64 @@
+name: Deploy Doxygen documentation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'APP/**'
+      - 'Core/**'
+      - 'ECUAL/**'
+      - 'MCAL/**'
+      - 'Services/**'
+      - 'Docs/**'
+      - 'Doxyfile'
+      - 'Tools/build_docs.ps1'
+      - '.github/workflows/docs.yml'
+  workflow_dispatch:
+
+# Official GitHub Pages deployment permissions.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow one concurrent deployment; do not cancel an in-progress deployment.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build HTML
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install Doxygen 1.18.0
+        run: |
+          curl -fsSL --retry 3 --retry-delay 5 \
+            -o "$RUNNER_TEMP/doxygen.tar.gz" \
+            https://github.com/doxygen/doxygen/releases/download/Release_1_18_0/doxygen-1.18.0.linux.bin.tar.gz
+          tar -xzf "$RUNNER_TEMP/doxygen.tar.gz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/doxygen-1.18.0/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/doxygen-1.18.0/bin/doxygen" --version
+
+      - name: Generate documentation
+        run: doxygen Doxyfile
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: build/doxygen/html
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1

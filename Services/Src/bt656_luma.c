@@ -1,5 +1,6 @@
 /**
  * @file    bt656_luma.c
+ * @ingroup bt656_luma
  * @brief   Pure-C BT.656 8-bit 4:2:2 field helpers (host-testable, no HAL).
  */
 #include "bt656_luma.h"

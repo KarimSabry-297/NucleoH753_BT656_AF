@@ -1,5 +1,6 @@
 /**
  * @file    mcal_uart.c
+ * @ingroup mcal_uart
  * @brief   MCAL: USART3 VCP driver (interrupt-driven RX ring, polling TX).
  */
 #include "mcal_uart.h"
@@ -8,6 +9,7 @@
 #include "stm32h7xx_hal.h"
 #include <string.h>
 
+/** @brief Polling timeout for one UART transmit buffer, in milliseconds. */
 #define UART_TX_TIMEOUT_MS   200u
 
 static UART_HandleTypeDef s_huart;
@@ -35,6 +37,10 @@ static void uart_ring_push(uint8_t byte)
   s_ring_head = next;
 }
 
+/**
+ * @brief HAL MSP init callback for USART3: clocks, PD8/PD9 AF7 pins and NVIC.
+ * @param huart HAL UART handle being initialised.
+ */
 void HAL_UART_MspInit(UART_HandleTypeDef *huart)
 {
   if (huart->Instance == USART3)
@@ -50,6 +56,10 @@ void HAL_UART_MspInit(UART_HandleTypeDef *huart)
   }
 }
 
+/**
+ * @brief HAL MSP de-init callback for USART3: disables clock, pins and IRQ.
+ * @param huart HAL UART handle being de-initialised.
+ */
 void HAL_UART_MspDeInit(UART_HandleTypeDef *huart)
 {
   if (huart->Instance == USART3)
@@ -60,6 +70,10 @@ void HAL_UART_MspDeInit(UART_HandleTypeDef *huart)
   }
 }
 
+/**
+ * @brief HAL RX-complete callback: push the received byte and re-arm RX.
+ * @param huart HAL UART handle generating the interrupt.
+ */
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
   if (huart == &s_huart)
@@ -69,6 +83,10 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
   }
 }
 
+/**
+ * @brief HAL UART error callback: count the error, clear flags and re-arm RX.
+ * @param huart HAL UART handle reporting the error.
+ */
 void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
 {
   if (huart == &s_huart)

@@ -10,6 +10,7 @@
 [![Core](https://img.shields.io/badge/Core-480%20MHz-f59e0b?style=for-the-badge)](#memory)
 [![GUI Release](https://img.shields.io/badge/GUI%20Release-v1.0.0-2ea043?style=for-the-badge&logo=windows&logoColor=white)](#release)
 [![Host Tools](https://img.shields.io/badge/Host%20Tools-Python%20%2B%20Tkinter-3776ab?style=for-the-badge&logo=python&logoColor=white)](#desktop-gui)
+[![Doxygen Docs](https://img.shields.io/badge/Docs-Doxygen%20%2F%20GitHub%20Pages-0e8a7d?style=for-the-badge&logo=readthedocs&logoColor=white)](https://karimsabry-297.github.io/NucleoH753_BT656_AF/)
 
 [✨ Features](#features) · [🧠 How it works](#how-it-works) · [🖥️ Desktop GUI](#desktop-gui) · [📦 Release](#release) · [🔨 Build](#build) · [🧪 Tests](#tests) · [📚 Docs](#documentation)
 
@@ -335,8 +336,10 @@ build/NucleoH753_BT656_AF.map
 | `Drivers/` | Vendored STM32H7 HAL 1.11.7 and CMSIS device/core headers |
 | `Tests/host/` | Host-side unit tests for the hardware-independent services |
 | `Tests/tools/` | Hardware-free Python tests for the CLI and GUI host tools |
-| `Tools/` | `af_capture.py`, `af_plot.py`, `af_gui.py`, firmware + GUI release build scripts, icon generator |
-| `Docs/` | Hardware guide, protocol reference, release notes, README screenshot |
+| `Tools/` | `af_capture.py`, `af_plot.py`, `af_gui.py`, firmware + GUI release build scripts, Doxygen build helper, icon generator |
+| `Docs/` | Hardware guide, protocol reference, release notes, Doxygen pages (`Docs/doxygen/`), README screenshot |
+| `.github/workflows/` | `docs.yml` — builds Doxygen HTML and deploys it to GitHub Pages |
+| `Doxyfile` | Doxygen 1.18.0 configuration for the embedded firmware API documentation |
 | `Releases/` | Generated Windows GUI releases and SHA-256 checksums (git-ignored) |
 
 ---
@@ -404,9 +407,18 @@ On-target, the same self-tests run at boot and via the `test` command. The sweep
 
 | Document | What's inside |
 |---|---|
+| **[API documentation (GitHub Pages)](https://karimsabry-297.github.io/NucleoH753_BT656_AF/)** | Doxygen-generated source reference for every layer (Core, MCAL, ECUAL, Services, APP), architecture/data-flow guide, hardware and protocol pages |
 | **[Docs/HARDWARE.md](Docs/HARDWARE.md)** | Board pinout, ST-LINK MCO clocking, BT.656 source requirements, wiring and bring-up |
 | **[Docs/PROTOCOL.md](Docs/PROTOCOL.md)** | Serial protocol, CLI commands, telemetry, FRAME/AF formats, PGM dump, CSV/JSON schemas |
 | **[Docs/RELEASE_NOTES.md](Docs/RELEASE_NOTES.md)** | v1.0.0 GUI release highlights, packaging, verification and known limitations |
+
+The API site is rebuilt from `Doxyfile` and `Docs/doxygen/` on every push to `main` by `.github/workflows/docs.yml` and published with GitHub Pages. To preview it locally:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Tools\build_docs.ps1 -Open
+```
+
+The HTML is written to `build/doxygen/html/index.html`. The workflow pins Doxygen 1.18.0 and requires **Settings → Pages → Build and deployment → Source = GitHub Actions** once on the repository.
 
 <div align="center">
 <br>

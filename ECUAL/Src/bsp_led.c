@@ -1,5 +1,6 @@
 /**
  * @file    bsp_led.c
+ * @ingroup bsp_led
  * @brief   ECUAL: NUCLEO-H753ZI user LEDs.
  *
  * PB7 (LD2 blue) is also the DCMI_VSYNC alternate function on the H753, but

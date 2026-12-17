@@ -1,12 +1,15 @@
 /**
  * @file    mcal_mpu.c
+ * @ingroup mcal_mpu
  * @brief   MCAL: MPU regions and Cortex-M7 cache control for STM32H753.
  */
 #include "mcal_mpu.h"
 #include "stm32h7xx.h"
 #include "mpu_armv7.h"
 
+/** @brief Base address of AXI SRAM (DCMI DMA destination buffer). */
 #define MPU_AXI_SRAM_BASE        0x24000000UL
+/** @brief MPU region size covering the full 512 KB AXI SRAM. */
 #define MPU_AXI_SRAM_SIZE        ARM_MPU_REGION_SIZE_512KB
 
 void mcal_mpu_init(void)

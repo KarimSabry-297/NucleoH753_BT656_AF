@@ -1,5 +1,6 @@
 /**
  * @file    app_cli.c
+ * @ingroup app
  * @brief   APP: command handlers for the UART console.
  *
  * The parser itself lives in Services/cli.c; this file maps commands onto the

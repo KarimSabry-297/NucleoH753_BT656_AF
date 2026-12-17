@@ -1,5 +1,6 @@
 /**
  * @file    telemetry.c
+ * @ingroup telemetry
  * @brief   Services: line-oriented UART telemetry.
  *
  * All numeric formatting is done with integer arithmetic so the firmware does

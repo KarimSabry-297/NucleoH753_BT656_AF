@@ -1,5 +1,6 @@
 /**
  * @file    mcal_gpio.c
+ * @ingroup mcal_gpio
  * @brief   MCAL: GPIO helpers on top of the STM32H7 HAL GPIO driver.
  */
 #include "mcal_gpio.h"

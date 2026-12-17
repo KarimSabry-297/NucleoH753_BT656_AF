@@ -1,5 +1,6 @@
 /**
  * @file    cli.c
+ * @ingroup cli
  * @brief   Services: small line-oriented command parser.
  */
 #include "cli.h"

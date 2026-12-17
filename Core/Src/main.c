@@ -1,5 +1,6 @@
 /**
  * @file    main.c
+ * @ingroup core
  * @brief   NUCLEO-H753ZI BT.656 focus / autofocus firmware entry point.
  *
  * Initialisation order matters on the H7:
@@ -19,6 +20,15 @@
 
 static void fatal_loop(void);
 
+/**
+ * @brief Firmware reset entry point.
+ *
+ * Configures the MPU, HAL, 480 MHz clock tree, DWT timer and caches, then
+ * hands control to @ref app_init and @ref app_run. Never returns in normal
+ * operation.
+ *
+ * @return 0 only if @ref app_run unexpectedly returns.
+ */
 int main(void)
 {
   /* 1. MPU first: the DCMI writes the raw field into AXI SRAM. */

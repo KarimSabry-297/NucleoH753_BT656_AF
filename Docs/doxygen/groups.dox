@@ -1,0 +1,24 @@
+/**
+ * @defgroup core Core & board platform
+ * @brief Reset entry point, interrupt vectors, newlib stubs, board configuration and HAL configuration.
+ */
+
+/**
+ * @defgroup mcal MCAL — Microcontroller Abstraction Layer
+ * @brief Hardware-facing drivers for the STM32H753 clock, MPU/caches, GPIO, timers, VCP UART and DCMI + DMA.
+ */
+
+/**
+ * @defgroup ecual ECUAL — ECU Abstraction Layer
+ * @brief Board-level user LEDs and the backend-agnostic focus motor contract.
+ */
+
+/**
+ * @defgroup services Services
+ * @brief Reusable, hardware-independent middleware: BT.656 helpers, capture orchestration, focus metrics, autofocus FSM, CLI and telemetry.
+ */
+
+/**
+ * @defgroup app APP — Application layer
+ * @brief Runtime settings, autofocus glue, command handlers and the cooperative superloop.
+ */

@@ -1,5 +1,6 @@
 /**
  * @file    mcal_time.h
+ * @ingroup mcal
  * @brief   MCAL: millisecond (HAL SysTick) and microsecond (DWT) timing.
  */
 #ifndef MCAL_TIME_H
@@ -7,19 +8,42 @@
 
 #include <stdint.h>
 
-/** Enable the DWT cycle counter (call once after clock setup). */
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/**
+ * @defgroup mcal_time Timebase
+ * @ingroup mcal
+ * @brief Millisecond SysTick timebase and cycle-accurate DWT microsecond timer.
+ * @{
+ */
+
+/** @brief Enable the DWT cycle counter (call once after clock setup). */
 void mcal_time_init(void);
 
-/** @return free-running millisecond counter (wraps after ~49.7 days). */
+/** @brief Read the free-running SysTick millisecond counter. @return ms since boot. */
 uint32_t mcal_time_now_ms(void);
 
-/** Blocking delay in milliseconds (uses HAL_Delay / SysTick). */
+/**
+ * @brief Blocking delay using the HAL SysTick tick.
+ * @param ms Delay in milliseconds.
+ */
 void mcal_time_delay_ms(uint32_t ms);
 
-/** Blocking delay in microseconds (uses DWT cycle counter). */
+/**
+ * @brief Blocking busy-wait delay derived from the DWT cycle counter.
+ * @param us Delay in microseconds.
+ */
 void mcal_time_delay_us(uint32_t us);
 
-/** @return microsecond timestamp from the DWT cycle counter (wraps ~8.9 s). */
+/** @brief Read the DWT cycle counter converted to microseconds. @return us counter. */
 uint32_t mcal_time_now_us(void);
+
+/** @} */
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* MCAL_TIME_H */

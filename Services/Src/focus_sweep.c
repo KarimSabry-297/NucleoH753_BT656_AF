@@ -1,5 +1,6 @@
 /**
  * @file    focus_sweep.c
+ * @ingroup focus_sweep
  * @brief   Services: non-blocking coarse/fine autofocus sweep.
  */
 #include "focus_sweep.h"

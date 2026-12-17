@@ -1,5 +1,6 @@
 /**
  * @file    mcal_time.c
+ * @ingroup mcal_time
  * @brief   MCAL: millisecond (HAL SysTick) and microsecond (DWT) timing.
  */
 #include "mcal_time.h"
