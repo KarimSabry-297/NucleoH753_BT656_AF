@@ -1,0 +1,27 @@
+# Build output
+build/
+Tests/host/build/
+Releases/
+
+# Object / image intermediates
+*.o
+*.d
+*.elf
+*.hex
+*.bin
+*.map
+
+# Captures and plots
+*.pgm
+frames.csv
+af_points.csv
+af_points.json
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
