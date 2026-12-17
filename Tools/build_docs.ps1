@@ -17,10 +17,14 @@ $root = Split-Path -Parent $PSScriptRoot
 if (-not $Doxyfile) { $Doxyfile = Join-Path $root "Doxyfile" }
 if (-not (Test-Path $Doxyfile)) { throw "Doxyfile not found: $Doxyfile" }
 
-$outHtml = Join-Path $root "build\doxygen\html"
-if ($Clean -and (Test-Path (Join-Path $root "build\doxygen"))) {
-    Remove-Item (Join-Path $root "build\doxygen") -Recurse -Force
+$doxyOut = Join-Path $root "build\doxygen"
+$outHtml = Join-Path $doxyOut "html"
+if ($Clean -and (Test-Path $doxyOut)) {
+    Remove-Item $doxyOut -Recurse -Force
 }
+# Doxygen does not create missing parent directories (for example build/ on a
+# clean checkout), so make the output directory up front.
+New-Item -ItemType Directory -Path $doxyOut -Force | Out-Null
 
 if (-not $Doxygen) {
     $cmd = Get-Command doxygen -ErrorAction SilentlyContinue

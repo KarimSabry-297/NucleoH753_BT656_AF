@@ -55,7 +55,8 @@ Build locally with Doxygen 1.18.0 (the version pinned in CI):
 # Windows helper: looks for doxygen.exe on PATH or pass -Doxygen
 powershell -NoProfile -ExecutionPolicy Bypass -File .\Tools\build_docs.ps1
 
-# or directly
+# or directly (create the output directory first on a clean checkout)
+mkdir -p build/doxygen
 doxygen Doxyfile
 ```
 

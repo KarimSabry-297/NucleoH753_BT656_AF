@@ -44,7 +44,10 @@ jobs:
           "$RUNNER_TEMP/doxygen-1.18.0/bin/doxygen" --version
 
       - name: Generate documentation
-        run: doxygen Doxyfile
+        run: |
+          # Doxygen will not create missing parent directories on a clean checkout.
+          mkdir -p build/doxygen
+          doxygen Doxyfile
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5.0.1
